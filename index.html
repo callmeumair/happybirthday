@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday! 🎉</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Background Animation -->
+    <div class="background-animation">
+        <div class="floating-hearts"></div>
+        <div class="floating-hearts"></div>
+        <div class="floating-hearts"></div>
+        <div class="floating-hearts"></div>
+        <div class="floating-hearts"></div>
+        <div class="floating-hearts"></div>
+        <div class="floating-hearts"></div>
+        <div class="floating-hearts"></div>
+        <div class="floating-hearts"></div>
+        <div class="floating-hearts"></div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1 class="birthday-title">
+                <span class="title-word title-word-1">Happy</span>
+                <span class="title-word title-word-2">Birthday!</span>
+            </h1>
+            <div class="birthday-icon">🎂</div>
+        </header>
+
+        <!-- Birthday Person Info -->
+        <section class="birthday-person">
+            <div class="person-avatar">
+                <div class="avatar-circle">
+                    <i class="fas fa-user"></i>
+                </div>
+            </div>
+            <h2 class="person-name">Dear Friend</h2>
+            <p class="person-subtitle">Today is your special day! 🎉</p>
+        </section>
+
+        <!-- Interactive Cards Section -->
+        <section class="cards-section">
+            <h3 class="section-title">Birthday Wishes & Memories</h3>
+            
+            <div class="cards-container">
+                <!-- Card 1: Birthday Wish -->
+                <div class="card" data-card="1">
+                    <div class="card-front">
+                        <div class="card-icon">🎁</div>
+                        <h4>Birthday Wish</h4>
+                        <p>Click to see your special message</p>
+                    </div>
+                    <div class="card-back">
+                        <h4>Happy Birthday!</h4>
+                        <p>May your day be filled with joy, laughter, and wonderful surprises. You deserve all the happiness in the world!</p>
+                        <div class="card-decoration">✨</div>
+                    </div>
+                </div>
+
+                <!-- Card 2: Memories -->
+                <div class="card" data-card="2">
+                    <div class="card-front">
+                        <div class="card-icon">📸</div>
+                        <h4>Special Memories</h4>
+                        <p>Click to reminisce</p>
+                    </div>
+                    <div class="card-back">
+                        <h4>Beautiful Memories</h4>
+                        <p>From our first meeting to all the adventures we've shared, every moment with you has been precious. Here's to many more!</p>
+                        <div class="card-decoration">💫</div>
+                    </div>
+                </div>
+
+                <!-- Card 3: Future Wishes -->
+                <div class="card" data-card="3">
+                    <div class="card-front">
+                        <div class="card-icon">⭐</div>
+                        <h4>Future Dreams</h4>
+                        <p>Click to see what's ahead</p>
+                    </div>
+                    <div class="card-back">
+                        <h4>Amazing Future</h4>
+                        <p>May this year bring you closer to your dreams, fill your life with love, and create memories that last forever!</p>
+                        <div class="card-decoration">🌟</div>
+                    </div>
+                </div>
+
+                <!-- Card 4: Personal Message -->
+                <div class="card" data-card="4">
+                    <div class="card-front">
+                        <div class="card-icon">💝</div>
+                        <h4>Personal Message</h4>
+                        <p>Click for something special</p>
+                    </div>
+                    <div class="card-back">
+                        <h4>You're Amazing!</h4>
+                        <p>Your kindness, strength, and beautiful spirit make the world a better place. Thank you for being you!</p>
+                        <div class="card-decoration">💖</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Elements -->
+        <section class="interactive-section">
+            <div class="birthday-cake">
+                <div class="cake">
+                    <div class="cake-layer cake-bottom"></div>
+                    <div class="cake-layer cake-middle"></div>
+                    <div class="cake-layer cake-top"></div>
+                    <div class="candle">
+                        <div class="flame"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <button class="make-wish-btn" onclick="makeWish()">
+                <i class="fas fa-magic"></i>
+                Make a Wish!
+            </button>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Made with ❤️ for your special day</p>
+            <div class="social-icons">
+                <i class="fab fa-heart"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-gift"></i>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Confetti Container -->
+    <div id="confetti-container"></div>
+
+    <!-- Audio -->
+    <audio id="birthday-song" preload="auto">
+        <source src="https://www.soundjay.com/misc/sounds/bell-ringing-05.wav" type="audio/wav">
+    </audio>
+
+    <script src="script.js"></script>
+</body>
+</html> 
