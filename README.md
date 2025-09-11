@@ -1,26 +1,21 @@
-# 🎉 Animated Birthday Webpage
+# 🎉 Happy Birthday – Production-Ready Web App
 
-A beautiful, interactive birthday celebration webpage with animations, effects, and interactive cards to wish someone a happy birthday!
+Clean, modern, and accessible birthday celebration site with gallery, game, music player, and confetti. Built with semantic HTML, Tailwind CSS (CDN), and lightweight JS.
 
 ## ✨ Features
 
-### 🎨 Visual Effects
-- **Animated Background**: Floating hearts with parallax effect
-- **Color-changing Title**: "Happy Birthday!" text with rainbow color animation
-- **Rotating Avatar**: Animated circular avatar with gradient colors
-- **3D Card Flips**: Interactive cards that flip to reveal messages
-- **Confetti Animation**: Colorful confetti effects triggered by interactions
-- **Sparkle Effects**: Particle effects when clicking cards
-- **Animated Birthday Cake**: 3D cake with flickering candle flame
+### 🎨 Visual & Motion
+- **Tailwind CSS** responsive layout
+- **Typewriter greeting** using Typed.js
+- **3D card flips** with sparkles
+- **Confetti** on load, card flip, and game win (canvas-confetti)
+- **Animated cake** with candle
 
-### 🎵 Interactive Elements
-- **Flip Cards**: Click on any card to flip and see birthday messages
-- **Make a Wish Button**: Interactive button with particle effects
-- **Keyboard Shortcuts**: 
-  - Press `Space` to make a wish
-  - Press `1-4` to flip cards
-- **Touch Support**: Fully responsive for mobile devices
-- **Audio Effects**: Sound effects for card flips and interactions
+### 🎵 Interactions
+- **Flip cards** with keyboard support
+- **Make a Wish** button triggers effects
+- **Keyboard shortcuts**: Space (wish), 1–4 (flip cards)
+- **Touch-friendly**: Works great on mobile
 
 ### 🎁 Birthday Cards
 1. **Birthday Wish**: Special birthday message
@@ -28,23 +23,29 @@ A beautiful, interactive birthday celebration webpage with animations, effects, 
 3. **Future Dreams**: Wishes for the coming year
 4. **Personal Message**: Heartfelt personal message
 
-### 🎪 Special Features
-- **Easter Egg**: Click the birthday cake icon 5 times for a secret animation
-- **Responsive Design**: Works perfectly on all devices
-- **Smooth Animations**: 60fps animations with CSS3 and JavaScript
-- **Modern UI**: Beautiful gradients and modern design
+### 🎪 Components
+- **Gallery**: Glide.js carousel with lazy-loading
+- **Game**: Balloon-pop, mobile-friendly, accessible
+- **Music Player**: Custom controls, autoplay after gesture, volume + seek
 
-## 🚀 How to Use
+## 🚀 Run & Deploy
 
-1. **Open the webpage**: Simply open `index.html` in any modern web browser
-2. **Interact with cards**: Click on any card to flip and read the message
-3. **Make a wish**: Click the "Make a Wish!" button for special effects
-4. **Explore**: Try keyboard shortcuts and discover the easter egg!
+1. Open `index.html` in a modern browser. Internet required for CDNs.
+2. Interact with cards, play the game, and enjoy the music player.
+
+### Vercel
+This repo includes `vercel.json` for static hosting and caching.
+
+Deploy:
+
+```bash
+vercel --prod
+```
 
 ## 🎨 Customization
 
 ### Personalizing the Birthday Person
-Edit the `index.html` file to customize:
+Edit `index.html`:
 
 ```html
 <h2 class="person-name">Dear Friend</h2>
@@ -71,7 +72,7 @@ Each card has customizable content in the `index.html`:
 ```
 
 ### Changing Colors and Themes
-Modify the CSS variables in `styles.css`:
+Use Tailwind utility classes or edit `styles.css` gradients:
 
 ```css
 body {
@@ -80,7 +81,7 @@ body {
 ```
 
 ### Adding More Cards
-To add more interactive cards, copy the card structure and update the `data-card` attribute:
+Copy a card block and increment `data-card`:
 
 ```html
 <div class="card" data-card="5">
@@ -90,11 +91,7 @@ To add more interactive cards, copy the card structure and update the `data-card
 
 ## 🎯 Browser Compatibility
 
-- ✅ Chrome (recommended)
-- ✅ Firefox
-- ✅ Safari
-- ✅ Edge
-- ✅ Mobile browsers
+- ✅ Chrome, Edge, Firefox, Safari (mobile + desktop)
 
 ## 📱 Mobile Features
 
@@ -103,26 +100,22 @@ To add more interactive cards, copy the card structure and update the `data-card
 - Optimized animations for mobile
 - Swipe gestures supported
 
-## 🎵 Audio Features
-
-- Background music (requires user interaction on some browsers)
-- Sound effects for interactions
-- Audio context management for mobile devices
+## 🎵 Audio
+- Autoplay after first gesture (browser policy compliant)
+- Volume and seek controls
 
 ## 🔧 Technical Details
 
 ### Technologies Used
-- **HTML5**: Semantic structure
-- **CSS3**: Animations, gradients, and modern styling
-- **JavaScript (ES6+)**: Interactive functionality
-- **Web Audio API**: Sound effects
-- **CSS Grid & Flexbox**: Responsive layout
+- **HTML5** semantic structure
+- **Tailwind CSS (CDN)** for layout
+- **Glide.js**, **Typed.js**, **canvas-confetti**
+- **Modern JS (ES6+)**
 
-### Performance Optimizations
-- Hardware-accelerated animations
-- Efficient DOM manipulation
-- Optimized asset loading
-- Mobile-first responsive design
+### Performance & Accessibility
+- Lazy-loaded images, preconnect for fonts
+- Static asset caching via `vercel.json`
+- Semantic landmarks, ARIA labels, keyboard navigation, skip link
 
 ## 🎪 Easter Eggs
 

@@ -3,14 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Interactive, accessible Happy Birthday celebration with gallery, game, music, and confetti.">
+    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <title>Happy Birthday! 🎉</title>
     <link rel="stylesheet" href="styles.css">
     <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" integrity="sha512-sri" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@glidejs/glide@3.6.0/dist/css/glide.core.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@glidejs/glide@3.6.0/dist/css/glide.theme.min.css">
 </head>
-<body>
+<body class="min-h-screen bg-gradient-to-br from-indigo-500 to-purple-600 text-white antialiased">
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:bg-black/70 focus:text-white focus:px-3 focus:py-2 focus:rounded">Skip to content</a>
+
     <!-- Background Animation -->
-    <div class="background-animation">
+    <div class="background-animation" aria-hidden="true">
         <div class="floating-hearts"></div>
         <div class="floating-hearts"></div>
         <div class="floating-hearts"></div>
@@ -24,83 +32,110 @@
     </div>
 
     <!-- Main Container -->
-    <div class="container">
-        <!-- Header -->
-        <header class="header">
-            <h1 class="birthday-title">
+    <div id="main" class="container mx-auto px-4 py-8">
+        <!-- Header / Greeting -->
+        <header class="header text-center mb-10">
+            <h1 class="birthday-title flex flex-wrap items-end justify-center gap-4">
                 <span class="title-word title-word-1">Happy</span>
                 <span class="title-word title-word-2">Birthday!</span>
             </h1>
-            <div class="birthday-icon">🎂</div>
+            <p class="mt-4 text-white/90 text-lg max-w-2xl mx-auto">
+                <span id="typed-greeting" class="font-medium"></span>
+            </p>
+            <button id="wish-btn" class="make-wish-btn mt-6 inline-flex items-center gap-2">
+                <i class="fas fa-magic" aria-hidden="true"></i>
+                <span>Make a Wish!</span>
+            </button>
         </header>
 
         <!-- Birthday Person Info -->
-        <section class="birthday-person">
+        <section class="birthday-person mb-12 text-center" aria-labelledby="who-title">
+            <h2 id="who-title" class="sr-only">Birthday Person</h2>
             <div class="person-avatar">
-                <div class="avatar-circle">
-                    <i class="fas fa-user"></i>
+                <div class="avatar-circle" aria-hidden="true">
+                    <i class="fas fa-user" aria-hidden="true"></i>
                 </div>
             </div>
-            <h2 class="person-name">Dear Friend</h2>
+            <p class="person-name">Dear Friend</p>
             <p class="person-subtitle">Today is your special day! 🎉</p>
         </section>
 
-        <!-- Interactive Cards Section -->
-        <section class="cards-section">
-            <h3 class="section-title">Birthday Wishes & Memories</h3>
-            
+        <!-- Gallery / Carousel -->
+        <section class="mb-16" aria-labelledby="gallery-title">
+            <h2 id="gallery-title" class="section-title">Gallery</h2>
+            <div class="glide" id="gallery">
+                <div class="glide__track" data-glide-el="track">
+                    <ul class="glide__slides">
+                        <li class="glide__slide">
+                            <img class="w-full h-64 md:h-80 object-cover rounded-xl shadow-xl" src="https://images.unsplash.com/photo-1520854221256-17451cc331bf?q=80&w=1200&auto=format&fit=crop" alt="Smiling birthday person" loading="lazy">
+                        </li>
+                        <li class="glide__slide">
+                            <img class="w-full h-64 md:h-80 object-cover rounded-xl shadow-xl" src="https://images.unsplash.com/photo-1511988617509-a57c8a288659?q=80&w=1200&auto=format&fit=crop" alt="Birthday cake with candles" loading="lazy">
+                        </li>
+                        <li class="glide__slide">
+                            <img class="w-full h-64 md:h-80 object-cover rounded-xl shadow-xl" src="https://images.unsplash.com/photo-1526178613552-2b45c6c302f9?q=80&w=1200&auto=format&fit=crop" alt="Friends celebrating together" loading="lazy">
+                        </li>
+                    </ul>
+                </div>
+                <div class="glide__arrows" data-glide-el="controls">
+                    <button class="glide__arrow glide__arrow--left" data-glide-dir="<" aria-label="Previous slide">◀</button>
+                    <button class="glide__arrow glide__arrow--right" data-glide-dir=">" aria-label="Next slide">▶</button>
+                </div>
+                <div class="glide__bullets" data-glide-el="controls[nav]" aria-label="Slide navigation"></div>
+            </div>
+        </section>
+
+        <!-- Interactive Cards Section (Messages) -->
+        <section class="cards-section" aria-labelledby="wishes-title">
+            <h2 id="wishes-title" class="section-title">Birthday Wishes & Memories</h2>
             <div class="cards-container">
-                <!-- Card 1: Birthday Wish -->
-                <div class="card" data-card="1">
+                <div class="card" data-card="1" role="button" tabindex="0" aria-label="Open Birthday Wish card">
                     <div class="card-front">
                         <div class="card-icon">🎁</div>
-                        <h4>Birthday Wish</h4>
+                        <h3>Birthday Wish</h3>
                         <p>Click to see your special message</p>
                     </div>
                     <div class="card-back">
-                        <h4>Happy Birthday!</h4>
+                        <h3>Happy Birthday!</h3>
                         <p>May your day be filled with joy, laughter, and wonderful surprises. You deserve all the happiness in the world!</p>
                         <div class="card-decoration">✨</div>
                     </div>
                 </div>
 
-                <!-- Card 2: Memories -->
-                <div class="card" data-card="2">
+                <div class="card" data-card="2" role="button" tabindex="0" aria-label="Open Special Memories card">
                     <div class="card-front">
                         <div class="card-icon">📸</div>
-                        <h4>Special Memories</h4>
+                        <h3>Special Memories</h3>
                         <p>Click to reminisce</p>
                     </div>
                     <div class="card-back">
-                        <h4>Beautiful Memories</h4>
+                        <h3>Beautiful Memories</h3>
                         <p>From our first meeting to all the adventures we've shared, every moment with you has been precious. Here's to many more!</p>
                         <div class="card-decoration">💫</div>
                     </div>
                 </div>
 
-                <!-- Card 3: Future Wishes -->
-                <div class="card" data-card="3">
+                <div class="card" data-card="3" role="button" tabindex="0" aria-label="Open Future Dreams card">
                     <div class="card-front">
                         <div class="card-icon">⭐</div>
-                        <h4>Future Dreams</h4>
+                        <h3>Future Dreams</h3>
                         <p>Click to see what's ahead</p>
                     </div>
                     <div class="card-back">
-                        <h4>Amazing Future</h4>
+                        <h3>Amazing Future</h3>
                         <p>May this year bring you closer to your dreams, fill your life with love, and create memories that last forever!</p>
                         <div class="card-decoration">🌟</div>
                     </div>
                 </div>
 
-                <!-- Card 4: Personal Message -->
-                <div class="card" data-card="4">
+                <div class="card" data-card="4" role="button" tabindex="0" aria-label="Open Personal Message card">
                     <div class="card-front">
                         <div class="card-icon">💝</div>
-                        <h4>Personal Message</h4>
+                        <h3>Personal Message</h3>
                         <p>Click for something special</p>
                     </div>
                     <div class="card-back">
-                        <h4>You're Amazing!</h4>
+                        <h3>You're Amazing!</h3>
                         <p>Your kindness, strength, and beautiful spirit make the world a better place. Thank you for being you!</p>
                         <div class="card-decoration">💖</div>
                     </div>
@@ -108,44 +143,64 @@
             </div>
         </section>
 
-        <!-- Interactive Elements -->
-        <section class="interactive-section">
-            <div class="birthday-cake">
-                <div class="cake">
-                    <div class="cake-layer cake-bottom"></div>
-                    <div class="cake-layer cake-middle"></div>
-                    <div class="cake-layer cake-top"></div>
-                    <div class="candle">
-                        <div class="flame"></div>
+        <!-- Game -->
+        <section class="mt-16" aria-labelledby="game-title">
+            <h2 id="game-title" class="section-title">Balloon Pop Game</h2>
+            <div class="rounded-2xl bg-white/10 backdrop-blur p-4 md:p-6 shadow-xl">
+                <div class="flex flex-wrap items-center justify-between gap-4 mb-4">
+                    <p class="text-white/90">Pop <span id="goal-count" class="font-semibold">10</span> balloons to win!</p>
+                    <div class="flex items-center gap-3">
+                        <button id="start-game" class="px-4 py-2 rounded-full bg-pink-500 hover:bg-pink-600 transition text-white font-semibold">Start</button>
+                        <p aria-live="polite" class="text-white/90">Score: <span id="score">0</span></p>
                     </div>
                 </div>
+                <div id="game-area" class="relative overflow-hidden rounded-xl bg-gradient-to-b from-purple-700/40 to-indigo-800/40 h-72 md:h-96 touch-manipulation" role="application" aria-label="Balloon popping game area"></div>
             </div>
-            
-            <button class="make-wish-btn" onclick="makeWish()">
-                <i class="fas fa-magic"></i>
-                Make a Wish!
-            </button>
+        </section>
+
+        <!-- Music Player -->
+        <section class="mt-16" aria-labelledby="music-title">
+            <h2 id="music-title" class="section-title">Birthday Song</h2>
+            <div class="flex flex-col md:flex-row items-center gap-4 md:gap-6 rounded-2xl bg-white/10 backdrop-blur p-4 md:p-6 shadow-xl">
+                <button id="play-toggle" class="w-12 h-12 rounded-full bg-emerald-500 hover:bg-emerald-600 transition grid place-items-center" aria-label="Play or pause">
+                    <i class="fas fa-play" aria-hidden="true"></i>
+                </button>
+                <div class="flex-1 w-full">
+                    <div class="text-sm text-white/90">Now Playing</div>
+                    <div class="font-semibold">Happy Birthday</div>
+                    <input id="seek" type="range" min="0" max="100" value="0" class="w-full accent-emerald-400" aria-label="Seek">
+                </div>
+                <div class="flex items-center gap-3">
+                    <i class="fas fa-volume-down" aria-hidden="true"></i>
+                    <input id="volume" type="range" min="0" max="1" step="0.01" value="0.5" class="w-32 accent-emerald-400" aria-label="Volume">
+                </div>
+            </div>
+            <audio id="birthday-song" preload="auto" crossorigin="anonymous">
+                <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_3d312a6454.mp3?filename=happy-birthday-113985.mp3" type="audio/mpeg">
+            </audio>
         </section>
 
         <!-- Footer -->
-        <footer class="footer">
-            <p>Made with ❤️ for your special day</p>
+        <footer class="footer mt-16 text-center">
+            <p class="mb-3">Made with ❤️ for your special day</p>
             <div class="social-icons">
-                <i class="fab fa-heart"></i>
-                <i class="fas fa-star"></i>
-                <i class="fas fa-gift"></i>
+                <i class="fab fa-heart" aria-hidden="true"></i>
+                <i class="fas fa-star" aria-hidden="true"></i>
+                <i class="fas fa-gift" aria-hidden="true"></i>
             </div>
         </footer>
     </div>
 
     <!-- Confetti Container -->
-    <div id="confetti-container"></div>
+    <div id="confetti-container" aria-hidden="true"></div>
 
-    <!-- Audio -->
-    <audio id="birthday-song" preload="auto">
-        <source src="https://www.soundjay.com/misc/sounds/bell-ringing-05.wav" type="audio/wav">
-    </audio>
+    <!-- Vendor Scripts -->
+    <script defer src="https://cdn.jsdelivr.net/npm/@glidejs/glide@3.6.0/dist/glide.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/typed.js@2.1.0"></script>
+    <script defer src="https://unpkg.com/@motionone/dom/dist/motion-one.umd.js"></script>
 
-    <script src="script.js"></script>
+    <!-- App Script -->
+    <script src="script.js" defer></script>
 </body>
 </html> 
