@@ -159,13 +159,13 @@ function createSparkleEffect(element) {
     }
 }
 
-// Floating balloons emoji fill
+// Floating stars emoji fill
 function createFloatingHearts() {
     const hearts = document.querySelectorAll('.floating-hearts');
-    const balloonEmojis = ['🎈', '🎈', '🎈', '🎈', '🎈', '🎈', '🎈', '🎈', '🎈', '🎈'];
+    const starEmojis = ['⭐', '✨', '🌟', '💫', '⭐', '✨', '🌟', '💫', '⭐', '✨'];
     hearts.forEach((heart, index) => {
-        heart.textContent = balloonEmojis[index] || '🎈';
-        heart.style.fontSize = '24px';
+        heart.textContent = starEmojis[index] || '⭐';
+        heart.style.fontSize = '20px';
         heart.style.animationDelay = `${index * 0.6}s`;
     });
 }
