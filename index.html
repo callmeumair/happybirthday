@@ -175,7 +175,14 @@
                     <input id="volume" type="range" min="0" max="1" step="0.01" value="0.5" class="w-32 accent-emerald-400" aria-label="Volume">
                 </div>
             </div>
-            <audio id="birthday-song" preload="auto" crossorigin="anonymous">
+            <!-- YouTube Player (controls driven by our custom UI) -->
+            <div class="mt-4 aspect-video rounded-xl overflow-hidden shadow-xl">
+                <iframe id="yt-player" class="w-full h-full" title="YouTube Music Player"
+                        src="https://www.youtube.com/embed/4ycZVia4KqI?enablejsapi=1&modestbranding=1&rel=0"
+                        allow="autoplay; encrypted-media" allowfullscreen></iframe>
+            </div>
+            <!-- Fallback audio (if YouTube blocked) -->
+            <audio id="birthday-song" preload="auto" crossorigin="anonymous" style="display:none">
                 <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_3d312a6454.mp3?filename=happy-birthday-113985.mp3" type="audio/mpeg">
             </audio>
         </section>
@@ -199,6 +206,7 @@
     <script defer src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/typed.js@2.1.0"></script>
     <script defer src="https://unpkg.com/@motionone/dom/dist/motion-one.umd.js"></script>
+    <script defer src="https://www.youtube.com/iframe_api"></script>
 
     <!-- App Script -->
     <script src="script.js" defer></script>

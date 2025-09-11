@@ -11,6 +11,23 @@ document.addEventListener('DOMContentLoaded', () => {
     createFloatingHearts();
 });
 
+// YouTube player state
+let ytPlayer = null;
+let ytReady = false;
+function createYouTubePlayer() {
+    const iframe = document.getElementById('yt-player');
+    if (!iframe || !window.YT || !window.YT.Player) return;
+    ytPlayer = new YT.Player('yt-player', {
+        events: {
+            onReady: () => { ytReady = true; },
+        }
+    });
+}
+// IFrame API callback
+window.onYouTubeIframeAPIReady = function() {
+    createYouTubePlayer();
+};
+
 // Typed greeting
 function initializeGreeting() {
     if (window.Typed) {
@@ -260,10 +277,10 @@ function initializeMusicPlayer() {
     const playToggle = document.getElementById('play-toggle');
     const volume = document.getElementById('volume');
     const seek = document.getElementById('seek');
-    if (!audio || !playToggle || !volume || !seek) return;
+    if (!playToggle || !volume || !seek) return;
 
     let seeking = false;
-    audio.volume = parseFloat(volume.value);
+    if (audio) audio.volume = parseFloat(volume.value);
 
     function updateToggleIcon(isPlaying) {
         const icon = playToggle.querySelector('i');
@@ -272,7 +289,12 @@ function initializeMusicPlayer() {
     }
 
     function tryAutoplay() {
-        audio.play().then(() => updateToggleIcon(true)).catch(() => updateToggleIcon(false));
+        if (ytReady && ytPlayer) {
+            ytPlayer.playVideo();
+            updateToggleIcon(true);
+        } else if (audio) {
+            audio.play().then(() => updateToggleIcon(true)).catch(() => updateToggleIcon(false));
+        }
     }
 
     // Autoplay after user gesture
@@ -280,26 +302,52 @@ function initializeMusicPlayer() {
     window.addEventListener('touchstart', tryAutoplay, { once: true });
 
     playToggle.addEventListener('click', () => {
-        if (audio.paused) { audio.play(); updateToggleIcon(true); }
-        else { audio.pause(); updateToggleIcon(false); }
+        if (ytReady && ytPlayer) {
+            const state = ytPlayer.getPlayerState();
+            if (state !== 1) { ytPlayer.playVideo(); updateToggleIcon(true); }
+            else { ytPlayer.pauseVideo(); updateToggleIcon(false); }
+        } else if (audio) {
+            if (audio.paused) { audio.play(); updateToggleIcon(true); }
+            else { audio.pause(); updateToggleIcon(false); }
+        }
     });
 
     volume.addEventListener('input', () => {
-        audio.volume = parseFloat(volume.value);
+        const v = parseFloat(volume.value);
+        if (ytReady && ytPlayer && ytPlayer.setVolume) ytPlayer.setVolume(Math.round(v * 100));
+        if (audio) audio.volume = v;
     });
 
-    audio.addEventListener('timeupdate', () => {
+    // Track time updates
+    function onTick() {
         if (seeking) return;
-        const pct = (audio.currentTime / (audio.duration || 1)) * 100;
+        let pct = 0;
+        if (ytReady && ytPlayer && ytPlayer.getDuration) {
+            const d = ytPlayer.getDuration() || 0;
+            const t = ytPlayer.getCurrentTime ? ytPlayer.getCurrentTime() : 0;
+            pct = d ? (t / d) * 100 : 0;
+        } else if (audio) {
+            pct = (audio.currentTime / (audio.duration || 1)) * 100;
+        }
         seek.value = String(pct);
-    });
+        requestAnimationFrame(onTick);
+    }
+    requestAnimationFrame(onTick);
 
     seek.addEventListener('input', () => {
         seeking = true;
         const pct = parseFloat(seek.value) / 100;
-        audio.currentTime = (audio.duration || 0) * pct;
+        if (ytReady && ytPlayer && ytPlayer.seekTo) {
+            const d = ytPlayer.getDuration() || 0;
+            ytPlayer.seekTo(d * pct, true);
+        } else if (audio) {
+            audio.currentTime = (audio.duration || 0) * pct;
+        }
     });
     seek.addEventListener('change', () => { seeking = false; });
+
+    // If API already loaded before DOMContentLoaded
+    if (window.YT && window.YT.Player && !ytPlayer) createYouTubePlayer();
 }
 
 // Keyboard shortcuts
