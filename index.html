@@ -32,54 +32,60 @@
     </div>
 
     <!-- Main Container -->
-    <div id="main" class="container mx-auto px-4 py-8">
+    <div id="main" class="container mx-auto px-4 sm:px-5 md:px-6 lg:px-8 py-6 sm:py-8 md:py-10">
         <!-- Header / Greeting -->
-        <header class="header text-center mb-10">
-            <h1 class="birthday-title flex flex-wrap items-end justify-center gap-4">
+        <header class="header text-center mb-8 sm:mb-10 md:mb-12">
+            <h1 class="birthday-title flex flex-wrap items-end justify-center gap-3 sm:gap-4 md:gap-5">
                 <span class="title-word title-word-1">Happy</span>
                 <span class="title-word title-word-2">Birthday!</span>
             </h1>
-            <p class="mt-4 text-white/90 text-lg max-w-2xl mx-auto">
+            <p class="mt-3 sm:mt-4 text-white/90 text-base sm:text-lg md:text-xl max-w-2xl mx-auto px-2">
                 <span id="typed-greeting" class="font-medium"></span>
             </p>
-            <button id="wish-btn" class="make-wish-btn mt-6 inline-flex items-center gap-2">
+            <button id="wish-btn" class="make-wish-btn mt-5 sm:mt-6 inline-flex items-center gap-2 sm:gap-3">
                 <i class="fas fa-magic" aria-hidden="true"></i>
                 <span>Make a Wish!</span>
             </button>
         </header>
 
         <!-- Birthday Person Info -->
-        <section class="birthday-person mb-12 text-center" aria-labelledby="who-title">
+        <section class="birthday-person mb-10 sm:mb-12 text-center" aria-labelledby="who-title">
             <h2 id="who-title" class="sr-only">Birthday Person</h2>
             <div class="person-avatar">
                 <div class="avatar-circle" aria-hidden="true">
                     <i class="fas fa-user" aria-hidden="true"></i>
                 </div>
             </div>
-            <p class="person-name">Dear AFRA</p>
-            <p class="person-subtitle">Today is your special day! 🎉</p>
+            <p class="person-name text-2xl sm:text-3xl md:text-4xl">Dear AFRA</p>
+            <p class="person-subtitle text-base sm:text-lg">Today is your special day! 🎉</p>
         </section>
 
         <!-- Gallery / Carousel -->
-        <section class="mb-16" aria-labelledby="gallery-title">
+        <section class="mb-14 sm:mb-16" aria-labelledby="gallery-title">
             <h2 id="gallery-title" class="section-title">Gallery</h2>
             <div class="glide" id="gallery">
                 <div class="glide__track" data-glide-el="track">
                     <ul class="glide__slides">
                         <li class="glide__slide">
-                            <img class="w-full h-64 md:h-80 object-cover rounded-xl shadow-xl" src="assets/Image(548).jpg" alt="Family photo 1" loading="lazy">
+                            <img class="w-full h-56 sm:h-64 md:h-80 lg:h-96 object-cover rounded-xl shadow-xl" src="assets/Image(548).jpg" alt="Family photo 1" loading="lazy">
                         </li>
                         <li class="glide__slide">
-                            <img class="w-full h-64 md:h-80 object-cover rounded-xl shadow-xl" src="assets/Image0455.jpg" alt="Family photo 2" loading="lazy">
+                            <img class="w-full h-56 sm:h-64 md:h-80 lg:h-96 object-cover rounded-xl shadow-xl" src="assets/Image0455.jpg" alt="Family photo 2" loading="lazy">
                         </li>
                         <li class="glide__slide">
-                            <img class="w-full h-64 md:h-80 object-cover rounded-xl shadow-xl" src="assets/IMG-20230516-WA0024.jpg" alt="Family photo 3" loading="lazy">
+                            <img class="w-full h-56 sm:h-64 md:h-80 lg:h-96 object-cover rounded-xl shadow-xl" src="assets/IMG-20230516-WA0024.jpg" alt="Family photo 3" loading="lazy">
+                        </li>
+                        <li class="glide__slide">
+                            <img class="w-full h-56 sm:h-64 md:h-80 lg:h-96 object-cover rounded-xl shadow-xl" src="assets/IMG_0058.jpg" alt="Family photo 4" loading="lazy">
+                        </li>
+                        <li class="glide__slide">
+                            <img class="w-full h-56 sm:h-64 md:h-80 lg:h-96 object-cover rounded-xl shadow-xl" src="assets/IMG_0596.jpg" alt="Family photo 5" loading="lazy">
                         </li>
                     </ul>
                 </div>
                 <div class="glide__arrows" data-glide-el="controls">
-                    <button class="glide__arrow glide__arrow--left" data-glide-dir="<" aria-label="Previous slide">◀</button>
-                    <button class="glide__arrow glide__arrow--right" data-glide-dir=">" aria-label="Next slide">▶</button>
+                    <button class="glide__arrow glide__arrow--left !p-2 sm:!p-3 md:!p-4" data-glide-dir="<" aria-label="Previous slide">◀</button>
+                    <button class="glide__arrow glide__arrow--right !p-2 sm:!p-3 md:!p-4" data-glide-dir=">" aria-label="Next slide">▶</button>
                 </div>
                 <div class="glide__bullets" data-glide-el="controls[nav]" aria-label="Slide navigation"></div>
             </div>
@@ -144,35 +150,35 @@
         </section>
 
         <!-- Game -->
-        <section class="mt-16" aria-labelledby="game-title">
+        <section class="mt-14 sm:mt-16" aria-labelledby="game-title">
             <h2 id="game-title" class="section-title">Balloon Pop Game</h2>
-            <div class="rounded-2xl bg-white/10 backdrop-blur p-4 md:p-6 shadow-xl">
-                <div class="flex flex-wrap items-center justify-between gap-4 mb-4">
+            <div class="rounded-2xl bg-white/10 backdrop-blur p-4 sm:p-5 md:p-6 shadow-xl">
+                <div class="flex flex-wrap items-center justify-between gap-3 sm:gap-4 mb-4">
                     <p class="text-white/90">Pop <span id="goal-count" class="font-semibold">10</span> balloons to win!</p>
                     <div class="flex items-center gap-3">
-                        <button id="start-game" class="px-4 py-2 rounded-full bg-pink-500 hover:bg-pink-600 transition text-white font-semibold">Start</button>
+                        <button id="start-game" class="px-4 py-2 sm:px-5 sm:py-2.5 rounded-full bg-pink-500 hover:bg-pink-600 transition text-white font-semibold">Start</button>
                         <p aria-live="polite" class="text-white/90">Score: <span id="score">0</span></p>
                     </div>
                 </div>
-                <div id="game-area" class="relative overflow-hidden rounded-xl bg-gradient-to-b from-purple-700/40 to-indigo-800/40 h-72 md:h-96 touch-manipulation" role="application" aria-label="Balloon popping game area"></div>
+                <div id="game-area" class="relative overflow-hidden rounded-xl bg-gradient-to-b from-purple-700/40 to-indigo-800/40 h-64 sm:h-72 md:h-96 touch-manipulation" role="application" aria-label="Balloon popping game area"></div>
             </div>
         </section>
 
         <!-- Music Player -->
-        <section class="mt-16" aria-labelledby="music-title">
+        <section class="mt-14 sm:mt-16" aria-labelledby="music-title">
             <h2 id="music-title" class="section-title">Birthday Song</h2>
             <div class="flex flex-col md:flex-row items-center gap-4 md:gap-6 rounded-2xl bg-white/10 backdrop-blur p-4 md:p-6 shadow-xl">
-                <button id="play-toggle" class="w-12 h-12 rounded-full bg-emerald-500 hover:bg-emerald-600 transition grid place-items-center" aria-label="Play or pause">
+                <button id="play-toggle" class="w-12 h-12 md:w-14 md:h-14 rounded-full bg-emerald-500 hover:bg-emerald-600 transition grid place-items-center" aria-label="Play or pause">
                     <i class="fas fa-play" aria-hidden="true"></i>
                 </button>
                 <div class="flex-1 w-full">
                     <div class="text-sm text-white/90">Now Playing</div>
-                    <div class="font-semibold">Happy Birthday</div>
+                    <div class="font-semibold text-base sm:text-lg">Happy Birthday</div>
                     <input id="seek" type="range" min="0" max="100" value="0" class="w-full accent-emerald-400" aria-label="Seek">
                 </div>
-                <div class="flex items-center gap-3">
+                <div class="flex items-center gap-2 sm:gap-3 w-full md:w-auto">
                     <i class="fas fa-volume-down" aria-hidden="true"></i>
-                    <input id="volume" type="range" min="0" max="1" step="0.01" value="0.5" class="w-32 accent-emerald-400" aria-label="Volume">
+                    <input id="volume" type="range" min="0" max="1" step="0.01" value="0.5" class="w-full md:w-32 accent-emerald-400" aria-label="Volume">
                 </div>
             </div>
             <!-- YouTube Player (controls driven by our custom UI) -->
@@ -188,7 +194,7 @@
         </section>
 
         <!-- Footer -->
-        <footer class="footer mt-16 text-center">
+        <footer class="footer mt-14 sm:mt-16 text-center">
             <p class="mb-3">Made with ❤️ for your special day</p>
             <div class="social-icons">
                 <i class="fab fa-heart" aria-hidden="true"></i>
