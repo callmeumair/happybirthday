@@ -49,7 +49,7 @@ function initializeGreeting() {
     }
 }
 
-// Glide gallery
+// Glide gallery with error handling
 function initializeGallery() {
     if (window.Glide) {
         const glide = new Glide('#gallery', {
@@ -61,6 +61,27 @@ function initializeGallery() {
         });
         glide.mount();
     }
+    
+    // Add error handling for images
+    const images = document.querySelectorAll('#gallery img');
+    images.forEach((img, index) => {
+        img.addEventListener('error', () => {
+            console.error(`Failed to load image ${index + 1}:`, img.src);
+            img.style.display = 'none';
+            // Show placeholder text
+            const slide = img.closest('.glide__slide');
+            if (slide && !slide.querySelector('.placeholder')) {
+                const placeholder = document.createElement('div');
+                placeholder.className = 'placeholder flex items-center justify-center h-full bg-gray-200 rounded-xl';
+                placeholder.innerHTML = `<div class="text-gray-500 text-center"><i class="fas fa-image text-4xl mb-2"></i><p>Image ${index + 1}</p><p class="text-sm">Loading...</p></div>`;
+                slide.appendChild(placeholder);
+            }
+        });
+        
+        img.addEventListener('load', () => {
+            console.log(`Successfully loaded image ${index + 1}:`, img.src);
+        });
+    });
 }
 
 // Card flipping + sparkle + confetti
