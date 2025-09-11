@@ -159,12 +159,13 @@ function createSparkleEffect(element) {
     }
 }
 
-// Floating hearts emoji fill
+// Floating balloons emoji fill
 function createFloatingHearts() {
     const hearts = document.querySelectorAll('.floating-hearts');
+    const balloonEmojis = ['🎈', '🎈', '🎈', '🎈', '🎈', '🎈', '🎈', '🎈', '🎈', '🎈'];
     hearts.forEach((heart, index) => {
-        heart.textContent = '❤️';
-        heart.style.fontSize = '20px';
+        heart.textContent = balloonEmojis[index] || '🎈';
+        heart.style.fontSize = '24px';
         heart.style.animationDelay = `${index * 0.6}s`;
     });
 }
@@ -190,7 +191,7 @@ function showWishMessage() {
                 <h3 style="margin-bottom: 10px; font-weight:700;">✨ Your Wish Has Been Made! ✨</h3>
                 <p style="margin-bottom: 18px;">May all your dreams come true this year!</p>
                 <button aria-label="Close" style="background: linear-gradient(45deg,#ff6b6b,#feca57); border:none; padding:10px 20px; border-radius: 25px; color:white; font-weight:600; cursor:pointer;">Close</button>
-            </div>
+        </div>
         </div>`;
     const dialog = wrapper.firstElementChild;
     dialog.addEventListener('click', (e) => {
@@ -373,26 +374,26 @@ function initializeMusicPlayer() {
 
 // Keyboard shortcuts
 function enableKeyboardShortcuts() {
-    document.addEventListener('keydown', function(e) {
+document.addEventListener('keydown', function(e) {
         if (e.target instanceof HTMLInputElement) return;
-        switch(e.key) {
-            case ' ':
-                e.preventDefault();
-                makeWish();
-                break;
-            case '1':
-            case '2':
-            case '3':
+    switch(e.key) {
+        case ' ':
+            e.preventDefault();
+            makeWish();
+            break;
+        case '1':
+        case '2':
+        case '3':
             case '4': {
                 const idx = parseInt(e.key) - 1;
-                const cards = document.querySelectorAll('.card');
+            const cards = document.querySelectorAll('.card');
                 if (cards[idx]) cards[idx].dispatchEvent(new Event('click'));
                 break;
             }
             default:
-                break;
-        }
-    });
+            break;
+    }
+});
 }
 
 // Extra CSS animations
